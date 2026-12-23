@@ -675,6 +675,7 @@ body {
 }
 
 .bus-card--action {
+  display: block;
   width: 100%;
   border: none;
   appearance: none;
@@ -1695,7 +1696,23 @@ html.film-cursor [aria-disabled="true"],
   }
 
   .feedback-card--collapsed {
-    transform: translateX(calc(100% + 15px - 42px));
+    /* Peek 22px so the tab stays inside the 24px page gutter, clear of cards */
+    transform: translateX(calc(100% + 15px - 22px));
+  }
+
+  .feedback-card--collapsed .feedback-card__tab {
+    justify-content: flex-start;
+    padding-left: 4px;
+  }
+
+  .feedback-card--collapsed .feedback-card__tab svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Extend the tap area vertically only, so it never catches card taps */
+  .feedback-card--collapsed .feedback-card__tab::before {
+    inset: -15px 0;
   }
 
   .feedback-card__content {
@@ -1779,7 +1796,7 @@ html.film-cursor [aria-disabled="true"],
   .bus-card {
     --bus-card-pad-x: 24px;
     --bus-card-pad-y: 24px;
-    --bus-card-primary-gap: 16px;
+    --bus-card-primary-gap: 12px;
     --bus-card-route-width: 58px;
     border-radius: 18px;
   }
@@ -1797,16 +1814,16 @@ html.film-cursor [aria-disabled="true"],
   }
 
   .bus-card__minutes {
-    gap: 10px;
+    gap: 6px;
   }
 
   .bus-card__minutes-value {
-    font-size: 82px;
+    font-size: clamp(58px, 18vw, 82px);
     line-height: 0.88;
   }
 
   .bus-card__minutes-suffix {
-    font-size: 34px;
+    font-size: clamp(22px, 7vw, 34px);
   }
 
   .bus-card__stops-away-count {
